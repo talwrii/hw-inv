@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hw-inv"
 version = "1.0.0"
-description = "A small hardware inventory: name your devices and match USB serials, MACs and other identifiers to them."
+description = "A hardware inventory: name your devices automatically store info (serials, MACs, info). Can be used to find devices later."
 dependencies = [ "pip-vm-hostpath>=0.1.0",]
 readme = "README.md"
 requires-python = ">=3.8"
