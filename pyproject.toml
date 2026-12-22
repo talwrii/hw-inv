@@ -1,0 +1,23 @@
+[build-system]
+requires = [ "setuptools>=42",]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hw-inv"
+version = "0.1.0"
+description = "A small hardware inventory: name your devices and match USB serials, MACs and other identifiers to them."
+dependencies = ["pip-vm-hostpath>=0.1.0"]
+readme = "README.md"
+requires-python = ">=3.8"
+
+[project.scripts]
+hw-inv = "hw_inv.main:main"
+
+# pip-vm: the host's /sys, read-only, so hw-inv can see the USB devices (install refuses without --share /sys).
+# Only in a podman container: a VM gets /sys over 9p, which lists sysfs but cannot read its files.
+[tool.pip-vm]
+compatible_jails = ["podman"]
+share = ["/sys"]
+
+[tool.setuptools]
+packages = ["hw_inv"]
